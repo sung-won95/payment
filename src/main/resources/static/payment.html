@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Sparta Commerce</title>
+    <link rel="stylesheet" href="/css/payment.css">
+</head>
+<body>
+    <main class="payment-container">
+        <header class="payment-header">
+            <h1>Checkout</h1>
+        </header>
+
+        <section class="product-info" aria-labelledby="product-section-title">
+            <h2 id="product-section-title" class="visually-hidden">Product Information</h2>
+            <div class="product-card">
+                <div class="product-details">
+                    <h3 id="product-name" class="product-name">Loading...</h3>
+                    <p id="product-description" class="product-description"></p>
+                    <p class="product-price">
+                        <span class="price-label">Price:</span>
+                        <span id="product-price" class="price-value">-</span>
+                        <span class="price-currency">KRW</span>
+                    </p>
+                    <p id="product-stock" class="product-stock"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-section" id="auth-section" aria-labelledby="auth-section-title">
+            <h2 id="auth-section-title">Login Required</h2>
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-secondary">Login</button>
+            </form>
+            <p class="auth-message">
+                <span>Don't have an account?</span>
+                <button type="button" id="show-register" class="btn-link">Register</button>
+            </p>
+            <form id="register-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" name="username" required minlength="3" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" name="password" required minlength="6" autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-secondary">Register</button>
+                <button type="button" id="show-login" class="btn-link">Back to Login</button>
+            </form>
+        </section>
+
+        <section class="payment-section" id="payment-section" aria-labelledby="payment-section-title">
+            <h2 id="payment-section-title" class="visually-hidden">Payment</h2>
+            <button type="button" id="pay-button" class="btn btn-primary" disabled>
+                <span class="btn-text">Pay Now</span>
+                <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+        </section>
+
+        <section class="result-section" id="payment-result" aria-live="polite" aria-labelledby="result-section-title">
+            <h2 id="result-section-title" class="visually-hidden">Payment Result</h2>
+            <div id="result-message" class="result-message"></div>
+        </section>
+
+        <div class="loading-overlay hidden" id="loading-overlay" aria-hidden="true">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Processing...</p>
+        </div>
+    </main>
+
+    <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+    <script src="/js/payment.js"></script>
+</body>
+</html>
